@@ -1,0 +1,420 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* GLOBAL */
+
+:root {
+    --bg: #100d0b;
+    --brown: #302018;
+    --gold: #c5a36a;
+    --cream: #e8dcc5;
+    --muted: #a99b87;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 25px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(16, 13, 11, 0.48),
+            rgba(16, 13, 11, 0.92)
+        ),
+        url("images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(197, 163, 106, 0.3);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1000px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+}
+
+.hero.opening-done .hero-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(55px, 10vw, 125px);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+.explore-button {
+    display: inline-block;
+    margin-top: 45px;
+    padding: 16px 32px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: 0.4s ease;
+}
+
+.explore-button:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+/* GUNUNGAN OPENING */
+
+.opening-curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: transparent;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.curtain-half {
+    position: absolute;
+    width: 360px;
+    height: 540px;
+    left: 50%;
+    top: 50%;
+    object-fit: contain;
+    z-index: 4;
+
+    filter: drop-shadow(
+        0 0 25px rgba(197, 163, 106, 0.35)
+    );
+}
+
+.curtain-left {
+    transform: translate(-50%, -50%);
+    animation: openLeft 2.5s
+        cubic-bezier(.65, 0, .25, 1) 0.5s forwards;
+}
+
+.curtain-right {
+    transform: translate(-50%, -50%);
+    animation: openRight 2.5s
+        cubic-bezier(.65, 0, .25, 1) 0.5s forwards;
+}
+
+@keyframes openLeft {
+    to {
+        transform: translate(
+            calc(-50vw - 100%),
+            -50%
+        );
+    }
+}
+
+@keyframes openRight {
+    to {
+        transform: translate(
+            calc(50vw + 100%),
+            -50%
+        );
+    }
+}
+
+/* RUNDOWN SECTION */
+
+.rundown-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 8%;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(16, 13, 11, 0.65),
+            rgba(16, 13, 11, 0.80)
+        ),
+        url("asset/bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.rundown-heading {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.rundown-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 6vw, 75px);
+    font-weight: 500;
+}
+
+.rundown-heading h2 span {
+    color: var(--gold);
+}
+
+.rundown-heading > p:last-child {
+    color: var(--muted);
+    margin-top: 20px;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* RUNDOWN CONTAINER */
+
+.rundown-container {
+    max-width: 1100px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+
+    padding: 30px 5% 80px;
+}
+
+/* RUNDOWN CARD */
+
+.rundown-card {
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    min-height: 230px;
+    margin: 0;
+
+    background: linear-gradient(
+        145deg,
+        #38271b,
+        #21160f
+    );
+
+    border: 1px solid var(--gold);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+    transform: translateY(-120px);
+
+    will-change: transform, opacity;
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* POSISI KIRI DAN KANAN */
+
+.rundown-card:nth-child(odd) {
+    align-self: flex-start;
+}
+
+.rundown-card:nth-child(even) {
+    align-self: flex-end;
+}
+
+/* ANIMASI TURUN DARI ATAS */
+
+.rundown-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CARD ROPES */
+
+/* HAPUS TALI RUNDOWN */
+.card-ropes {
+    display: none !important;
+}
+
+.card-ropes span {
+    width: 2px;
+    height: 100px;
+
+    background: linear-gradient(
+        to right,
+        #8c6940,
+        #d5b77e,
+        #8c6940
+    );
+
+    border-radius: 2px;
+}
+
+/* CARD CONTENT */
+
+.card-content {
+    padding: 30px;
+    text-align: center;
+}
+
+.card-number {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.card-time {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.card-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    color: var(--gold);
+    margin-top: 18px;
+}
+
+.card-description {
+    color: var(--cream);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+/* CLOSING SECTION */
+
+.closing-section {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 25px;
+
+    border-top: 1px solid rgba(197, 163, 106, 0.2);
+}
+
+.closing-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(50px, 9vw, 100px);
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 5px;
+}
+
+.closing-section > p:last-child {
+    color: var(--muted);
+    margin-top: 20px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .hero::before {
+        inset: 12px;
+    }
+
+    .hero-description {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .curtain-half {
+        width: 260px;
+        height: 390px;
+    }
+
+    .rundown-section {
+        padding: 100px 20px;
+        background-attachment: scroll;
+    }
+
+    .rundown-heading {
+        margin-bottom: 70px;
+    }
+
+    .rundown-container {
+        padding-left: 0;
+        padding-right: 0;
+        gap: 90px;
+    }
+
+    .rundown-card {
+        width: 100%;
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}
